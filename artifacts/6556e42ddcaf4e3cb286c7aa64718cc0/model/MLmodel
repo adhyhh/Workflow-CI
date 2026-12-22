@@ -1,0 +1,95 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.2
+mlflow_version: 2.19.0
+model_size_bytes: 65245623
+model_uuid: fe38d004762b4b6ab7957653d01257a8
+run_id: 6556e42ddcaf4e3cb286c7aa64718cc0
+signature:
+  inputs: '[{"type": "double", "name": "bedrooms", "required": true}, {"type": "double",
+    "name": "bathrooms", "required": true}, {"type": "double", "name": "sqft_living",
+    "required": true}, {"type": "double", "name": "sqft_lot", "required": true}, {"type":
+    "double", "name": "floors", "required": true}, {"type": "double", "name": "view",
+    "required": true}, {"type": "double", "name": "condition", "required": true},
+    {"type": "double", "name": "sqft_above", "required": true}, {"type": "double",
+    "name": "sqft_basement", "required": true}, {"type": "double", "name": "house_age",
+    "required": true}, {"type": "double", "name": "years_since_update", "required":
+    true}, {"type": "double", "name": "waterfront", "required": true}, {"type": "double",
+    "name": "is_renovated", "required": true}, {"type": "double", "name": "statezip_WA
+    98001", "required": true}, {"type": "double", "name": "statezip_WA 98002", "required":
+    true}, {"type": "double", "name": "statezip_WA 98003", "required": true}, {"type":
+    "double", "name": "statezip_WA 98004", "required": true}, {"type": "double", "name":
+    "statezip_WA 98005", "required": true}, {"type": "double", "name": "statezip_WA
+    98006", "required": true}, {"type": "double", "name": "statezip_WA 98007", "required":
+    true}, {"type": "double", "name": "statezip_WA 98008", "required": true}, {"type":
+    "double", "name": "statezip_WA 98010", "required": true}, {"type": "double", "name":
+    "statezip_WA 98011", "required": true}, {"type": "double", "name": "statezip_WA
+    98014", "required": true}, {"type": "double", "name": "statezip_WA 98019", "required":
+    true}, {"type": "double", "name": "statezip_WA 98022", "required": true}, {"type":
+    "double", "name": "statezip_WA 98023", "required": true}, {"type": "double", "name":
+    "statezip_WA 98024", "required": true}, {"type": "double", "name": "statezip_WA
+    98027", "required": true}, {"type": "double", "name": "statezip_WA 98028", "required":
+    true}, {"type": "double", "name": "statezip_WA 98029", "required": true}, {"type":
+    "double", "name": "statezip_WA 98030", "required": true}, {"type": "double", "name":
+    "statezip_WA 98031", "required": true}, {"type": "double", "name": "statezip_WA
+    98032", "required": true}, {"type": "double", "name": "statezip_WA 98033", "required":
+    true}, {"type": "double", "name": "statezip_WA 98034", "required": true}, {"type":
+    "double", "name": "statezip_WA 98038", "required": true}, {"type": "double", "name":
+    "statezip_WA 98039", "required": true}, {"type": "double", "name": "statezip_WA
+    98040", "required": true}, {"type": "double", "name": "statezip_WA 98042", "required":
+    true}, {"type": "double", "name": "statezip_WA 98045", "required": true}, {"type":
+    "double", "name": "statezip_WA 98047", "required": true}, {"type": "double", "name":
+    "statezip_WA 98050", "required": true}, {"type": "double", "name": "statezip_WA
+    98051", "required": true}, {"type": "double", "name": "statezip_WA 98052", "required":
+    true}, {"type": "double", "name": "statezip_WA 98053", "required": true}, {"type":
+    "double", "name": "statezip_WA 98055", "required": true}, {"type": "double", "name":
+    "statezip_WA 98056", "required": true}, {"type": "double", "name": "statezip_WA
+    98057", "required": true}, {"type": "double", "name": "statezip_WA 98058", "required":
+    true}, {"type": "double", "name": "statezip_WA 98059", "required": true}, {"type":
+    "double", "name": "statezip_WA 98065", "required": true}, {"type": "double", "name":
+    "statezip_WA 98068", "required": true}, {"type": "double", "name": "statezip_WA
+    98070", "required": true}, {"type": "double", "name": "statezip_WA 98072", "required":
+    true}, {"type": "double", "name": "statezip_WA 98074", "required": true}, {"type":
+    "double", "name": "statezip_WA 98075", "required": true}, {"type": "double", "name":
+    "statezip_WA 98077", "required": true}, {"type": "double", "name": "statezip_WA
+    98092", "required": true}, {"type": "double", "name": "statezip_WA 98102", "required":
+    true}, {"type": "double", "name": "statezip_WA 98103", "required": true}, {"type":
+    "double", "name": "statezip_WA 98105", "required": true}, {"type": "double", "name":
+    "statezip_WA 98106", "required": true}, {"type": "double", "name": "statezip_WA
+    98107", "required": true}, {"type": "double", "name": "statezip_WA 98108", "required":
+    true}, {"type": "double", "name": "statezip_WA 98109", "required": true}, {"type":
+    "double", "name": "statezip_WA 98112", "required": true}, {"type": "double", "name":
+    "statezip_WA 98115", "required": true}, {"type": "double", "name": "statezip_WA
+    98116", "required": true}, {"type": "double", "name": "statezip_WA 98117", "required":
+    true}, {"type": "double", "name": "statezip_WA 98118", "required": true}, {"type":
+    "double", "name": "statezip_WA 98119", "required": true}, {"type": "double", "name":
+    "statezip_WA 98122", "required": true}, {"type": "double", "name": "statezip_WA
+    98125", "required": true}, {"type": "double", "name": "statezip_WA 98126", "required":
+    true}, {"type": "double", "name": "statezip_WA 98133", "required": true}, {"type":
+    "double", "name": "statezip_WA 98136", "required": true}, {"type": "double", "name":
+    "statezip_WA 98144", "required": true}, {"type": "double", "name": "statezip_WA
+    98146", "required": true}, {"type": "double", "name": "statezip_WA 98148", "required":
+    true}, {"type": "double", "name": "statezip_WA 98155", "required": true}, {"type":
+    "double", "name": "statezip_WA 98166", "required": true}, {"type": "double", "name":
+    "statezip_WA 98168", "required": true}, {"type": "double", "name": "statezip_WA
+    98177", "required": true}, {"type": "double", "name": "statezip_WA 98178", "required":
+    true}, {"type": "double", "name": "statezip_WA 98188", "required": true}, {"type":
+    "double", "name": "statezip_WA 98198", "required": true}, {"type": "double", "name":
+    "statezip_WA 98199", "required": true}, {"type": "double", "name": "statezip_WA
+    98288", "required": true}, {"type": "double", "name": "statezip_WA 98354", "required":
+    true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-12-22 10:00:29.475828'
