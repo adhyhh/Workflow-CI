@@ -1,0 +1,39 @@
+name: ci
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["MLProject/**", ".github/workflows/ci.yml"]
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: file://${{ github.workspace }}/mlruns
+      IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/house-price-model:latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+      - run: pip install -r requirements.txt
+      - run: mlflow run MLProject --env-manager=local --experiment-name ci
+      - name: Simpan artefak ke repository
+        run: |
+          RUN_ID=$(cat MLProject/run_id.txt)
+          mkdir -p artifacts
+          mlflow artifacts download -r "$RUN_ID" -d "artifacts/$RUN_ID"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add artifacts
+          git commit -m "Artefak run $RUN_ID"
+          git push
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build dan push Docker image
+        run: |
+          mlflow models build-docker -m "runs:/$(cat MLProject/run_id.txt)/model" -n "$IMAGE"
+          docker push "$IMAGE"
