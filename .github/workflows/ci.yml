@@ -35,5 +35,5 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Build dan push Docker image
         run: |
-          mlflow models build-docker -m "runs:/$(cat MLProject/run_id.txt)/model" -n "$IMAGE"
+          mlflow models build-docker --env-manager local -m "runs:/$(cat MLProject/run_id.txt)/model" -n "$IMAGE"
           docker push "$IMAGE"
